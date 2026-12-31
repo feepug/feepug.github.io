@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Head -->
+  <path fill="#ffbd52" d="M32 7c15 0 25 9 25 25 0 15-10 26-25 26S7 47 7 32C7 16 17 7 32 7z"/>
+  <!-- Folded ears -->
+  <path fill="#6b4423" d="M22 8C13 5 4 9 3 18c-1 7 2 13 6 15 5-3 11-13 13-25z"/>
+  <path fill="#6b4423" d="M42 8c9-3 18 1 19 10 1 7-2 13-6 15-5-3-11-13-13-25z"/>
+  <!-- Forehead wrinkles -->
+  <path fill="none" stroke="#2a1a10" stroke-width="2.6" stroke-linecap="round" d="M26 15c4 3 8 3 12 0M28 21.500c3 2 5 2 8 0"/>
+  <!-- Mask -->
+  <path fill="#2a1a10" d="M32 28c5 0 7 3 10 7 4 4 5 8 3 12-2 5-7 8-13 8s-11-3-13-8c-2-4-1-8 3-12 3-4 5-7 10-7z"/>
+  <!-- Eyes -->
+  <circle cx="18.500" cy="31" r="6.500" fill="#2a1a10"/>
+  <circle cx="45.500" cy="31" r="6.500" fill="#2a1a10"/>
+  <circle cx="20.500" cy="28.800" r="2.200" fill="#fff0d0"/>
+  <circle cx="47.500" cy="28.800" r="2.200" fill="#fff0d0"/>
+  <!-- Nose and mouth -->
+  <path fill="#ffbd52" d="M32 34c3.500 0 5.500 1.200 5.500 3.200S34.500 41 32 41s-5.500-1.800-5.500-3.800S28.500 34 32 34z"/>
+  <path fill="none" stroke="#ffbd52" stroke-width="2.200" stroke-linecap="round" d="M32 41v3.500M32 44.500c-2 3-6 3-8 .5M32 44.500c2 3 6 3 8 .5"/>
+</svg>
