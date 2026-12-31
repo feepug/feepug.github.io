@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe6b0"/>
+      <stop offset=".45" stop-color="#ffbd52"/>
+      <stop offset="1" stop-color="#e08f24"/>
+    </linearGradient>
+    <clipPath id="card"><rect x="-28" y="-18" width="56" height="36" rx="5"/></clipPath>
+  </defs>
+  <!-- The card's thickness, then its face, both tilted the same way -->
+  <rect x="-28" y="-18" width="56" height="36" rx="5" fill="#8a4f12" transform="translate(32.500 35) rotate(-18) skewX(-8)"/>
+  <g transform="translate(32 31.500) rotate(-18) skewX(-8)">
+    <rect x="-28" y="-18" width="56" height="36" rx="5" fill="url(#gold)"/>
+    <!-- Band of light -->
+    <path clip-path="url(#card)" fill="#fff0d0" opacity=".45" d="M4-18h11L-1 18h-11z"/>
+    <!-- Chip -->
+    <rect x="-22" y="-8" width="13" height="10" rx="2" fill="#2a1a10"/>
+    <path stroke="#ffbd52" stroke-width="1.300" d="M-22-3h4.500M-13.500-3H-9M-17.500-8V2M-13.500-8V2"/>
+    <!-- Number and name -->
+    <path stroke="#2a1a10" stroke-width="3" stroke-linecap="round" d="M-20.500 9h7M-7.500 9h7M5.500 9h7"/>
+    <!-- Tap-to-pay waves -->
+    <path fill="none" stroke="#2a1a10" stroke-width="2.400" stroke-linecap="round" d="M12-8.500q2 2.500 0 5M16-11q4 5 0 10M20-13.500q6 7.500 0 15"/>
+  </g>
+</svg>
