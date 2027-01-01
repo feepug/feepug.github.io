@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://qgkhizwcerltqtkjoqdj.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset your password | Subscription Tracker</title>
+  <meta name="description" content="Choose a new password for your account.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0603">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/account.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="/">Subscription Tracker</a>
+  </header>
+
+  <main class="page">
+    <h1>Reset your password</h1>
+    <form id="auth" class="form">
+      <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <button class="drop">Send me a link</button>
+      <p id="message" class="message" role="status"></p>
+    </form>
+    <form id="new-password" class="form" hidden>
+      <label>New password <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="drop">Save new password</button>
+      <p id="new-password-message" class="message" role="status"></p>
+    </form>
+    <p><a href="/login">Back to sign in</a></p>
+  </main>
+
+  <footer>
+    <p>© <span id="year">2026</span> Subscription Tracker</p>
+    <a href="/about#privacy">Privacy policy</a>
+  </footer>
+  <script src="/site.js"></script>
+  <script src="/config.js"></script>
+  <script src="/supabase.js"></script>
+  <script src="/account.js"></script>
+  <script src="/reset.js"></script>
+</body>
+</html>

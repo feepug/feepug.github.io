@@ -2,7 +2,24 @@
 // Hiding a page here is only for looks. The rules in supabase/migrations protect the data.
 const $ = (id) => document.getElementById(id);
 const PENDING = "subscription-tracker:subscriptions"; // written by save.js
-const db = supabase.createClient(SUPABASE.url, SUPABASE.key);
+
+// Another site is showing this page in a frame, perhaps to trick someone into typing or clicking.
+if (window.top !== window.self) {
+  const link = element("a", "Open Subscription Tracker");
+  link.href = location.pathname;
+  link.target = "_blank";
+  link.rel = "noopener";
+  document.body.replaceChildren(link);
+  throw new Error("This page doesn't work inside another site.");
+}
+
+// A password link opens the dashboard, the one address Supabase may send people to.
+const recovering = new URLSearchParams(location.hash.slice(1)).get("type") === "recovery";
+if (recovering && !/reset/.test(location.pathname)) location.replace(`reset${location.hash}`);
+
+const db = supabase.createClient(SUPABASE.url, SUPABASE.key, {
+  auth: { detectSessionInUrl: !recovering || /reset/.test(location.pathname) }, // the link works once
+});
 
 function element(tag, text, className = "") {
   const node = document.createElement(tag);
@@ -45,7 +62,7 @@ async function leave() {
 
 // Returns the signed-in user, or goes to the sign-in page.
 async function requireUser() {
-  if (window.top !== window.self) return null; // another site is showing this page in a frame
+  if (recovering) return null; // on the way to the reset page
   const badLink = new URLSearchParams(location.hash.slice(1)).has("error");
   const { data } = await db.auth.getSession();
   if (!data.session) {

@@ -144,7 +144,7 @@ async function importPending() {
   let list;
   try {
     list = JSON.parse(stored);
-    if (!Array.isArray(list)) throw new Error();
+    if (!Array.isArray(list) || !list.every((sub) => typeof sub?.name === "string")) throw new Error();
   } catch {
     localStorage.removeItem(PENDING);
     return "The list saved in this browser was damaged. Open your statement again to save it.";
@@ -154,7 +154,13 @@ async function importPending() {
     .map(({ id, name, price, currency, billing_cycle, next_renewal }) =>
       ({ id, name, price, currency, billing_cycle, next_renewal }));
   if (fresh.length) {
-    await ask(db.from("subscriptions").upsert(fresh, { onConflict: "id", ignoreDuplicates: true }));
+    try {
+      await ask(db.from("subscriptions").upsert(fresh, { onConflict: "id", ignoreDuplicates: true }));
+    } catch (error) {
+      if (!/^2[23]/.test(error.code)) throw error; // not about the values, so the list can be tried again
+      localStorage.removeItem(PENDING);
+      return "The list saved in this browser was damaged. Open your statement again to save it.";
+    }
     await db.from("events").insert({ type: "import", metadata: { count: fresh.length } }); // analytics only
   }
   localStorage.removeItem(PENDING);

@@ -2,7 +2,7 @@
 const isSignup = /signup/.test(location.pathname);
 const form = $("auth");
 
-if (location.hash === "#expired") show("That link has expired or was already used. Sign in, or create the account again.", true);
+if (location.hash === "#expired") show("That link has expired or was already used. Sign in, or ask for a new one.", true);
 
 db.auth.getSession().then(({ data }) => {
   if (data.session) location.replace("dashboard");
