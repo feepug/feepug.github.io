@@ -1,154 +1,13 @@
 const SERVICES = [{"name": "Netflix", "aliases": ["NETFLIX"], "frequency": "monthly"}, {"name": "Spotify", "aliases": ["SPOTIFY"], "frequency": "monthly", "annual_min": 60}, {"name": "Apple Music", "aliases": ["APPLE MUSIC"], "frequency": "monthly", "annual_min": 60}, {"name": "Apple TV+", "aliases": ["APPLE TV", "APPLE TV+"], "frequency": "monthly", "annual_min": 60}, {"name": "Apple One", "aliases": ["APPLE ONE"], "frequency": "monthly"}, {"name": "iCloud+", "aliases": ["ICLOUD", "ICLOUD+"], "frequency": "monthly"}, {"name": "Google One", "aliases": ["GOOGLE ONE", "GOOGLE STORAGE"], "frequency": "monthly", "annual_min": 29}, {"name": "Google Workspace", "aliases": ["GOOGLE WORKSPACE", "GSUITE", "GOOGLE GSUITE"], "frequency": "monthly"}, {"name": "YouTube Premium", "aliases": ["YOUTUBE PREMIUM", "YOUTUBEPREMIUM", "YOUTUBE"], "frequency": "monthly", "annual_min": 75}, {"name": "YouTube TV", "aliases": ["YOUTUBE TV", "YOUTUBETV"], "frequency": "monthly"}, {"name": "Disney+", "aliases": ["DISNEY PLUS", "DISNEYPLUS", "DISNEY+"], "frequency": "monthly", "annual_min": 70}, {"name": "Hulu", "aliases": ["HULU"], "frequency": "monthly", "annual_min": 100}, {"name": "Max (HBO)", "aliases": ["HBO MAX", "HBOMAX", "HBO", "MAX.COM"], "frequency": "monthly", "annual_min": 90}, {"name": "Paramount+", "aliases": ["PARAMOUNT PLUS", "PARAMOUNT+", "PARAMOUNTPLUS"], "frequency": "monthly", "annual_min": 50}, {"name": "Peacock", "aliases": ["PEACOCK", "PEACOCK TV", "PEACOCKTV"], "frequency": "monthly", "annual_min": 50}, {"name": "Crunchyroll", "aliases": ["CRUNCHYROLL"], "frequency": "monthly", "annual_min": 60}, {"name": "Amazon Prime", "aliases": ["AMAZON PRIME", "AMZN PRIME", "PRIME MEMBERSHIP"], "frequency": "annual", "annual_min": 60}, {"name": "Prime Video", "aliases": ["PRIME VIDEO", "AMAZON PRIME VIDEO"], "frequency": "monthly"}, {"name": "Kindle Unlimited", "aliases": ["KINDLE UNLTD", "KINDLE UNLIMITED"], "frequency": "monthly", "annual_min": 100}, {"name": "Audible", "aliases": ["AUDIBLE"], "frequency": "monthly", "annual_min": 100}, {"name": "SiriusXM", "aliases": ["SIRIUSXM", "SIRIUS XM", "SXM"], "frequency": "monthly", "annual_min": 80}, {"name": "Pandora", "aliases": ["PANDORA MUSIC", "PANDORA PREMIUM", "PANDORA PLUS"], "frequency": "monthly", "annual_min": 45}, {"name": "Tidal", "aliases": ["TIDAL MUSIC", "TIDAL"], "frequency": "monthly"}, {"name": "Xbox Game Pass", "aliases": ["XBOX", "GAME PASS"], "frequency": "monthly"}, {"name": "PlayStation Plus", "aliases": ["PLAYSTATION PLUS", "PLAYSTATION NETWORK", "PLAYSTATIONNETWORK"], "frequency": "monthly"}, {"name": "Nintendo Switch Online", "aliases": ["NINTENDO SWITCH ONLINE"], "frequency": "annual", "annual_min": 19}, {"name": "Discord Nitro", "aliases": ["DISCORD", "DISCORD NITRO"], "frequency": "monthly", "annual_min": 29}, {"name": "Twitch", "aliases": ["TWITCH", "TWITCHINTERACTIVE"], "frequency": "monthly"}, {"name": "Adobe", "aliases": ["ADOBE"], "frequency": "monthly", "annual_min": 100}, {"name": "Microsoft 365", "aliases": ["MICROSOFT 365", "OFFICE 365", "MICROSOFT OFFICE"], "frequency": "annual", "annual_min": 60}, {"name": "Dropbox", "aliases": ["DROPBOX"], "frequency": "monthly", "annual_min": 100}, {"name": "Canva", "aliases": ["CANVA"], "frequency": "monthly", "annual_min": 100}, {"name": "Figma", "aliases": ["FIGMA"], "frequency": "monthly", "annual_min": 140}, {"name": "Notion", "aliases": ["NOTION", "NOTION LABS"], "frequency": "monthly", "annual_min": 90}, {"name": "Slack", "aliases": ["SLACK"], "frequency": "monthly", "annual_min": 80}, {"name": "Zoom", "aliases": ["ZOOM.US", "ZOOM.COM", "ZOOM VIDEO"], "frequency": "monthly", "annual_min": 100}, {"name": "GitHub", "aliases": ["GITHUB"], "frequency": "monthly", "annual_min": 40}, {"name": "ChatGPT (OpenAI)", "aliases": ["CHATGPT", "OPENAI"], "frequency": "monthly"}, {"name": "Claude (Anthropic)", "aliases": ["CLAUDE.AI", "ANTHROPIC"], "frequency": "monthly"}, {"name": "Grammarly", "aliases": ["GRAMMARLY"], "frequency": "annual", "annual_min": 100}, {"name": "Evernote", "aliases": ["EVERNOTE"], "frequency": "monthly", "annual_min": 70}, {"name": "1Password", "aliases": ["1PASSWORD"], "frequency": "annual", "annual_min": 30}, {"name": "LastPass", "aliases": ["LASTPASS"], "frequency": "annual", "annual_min": 30}, {"name": "NordVPN", "aliases": ["NORDVPN", "NORD VPN"], "frequency": "annual", "annual_min": 40}, {"name": "ExpressVPN", "aliases": ["EXPRESSVPN", "EXPRESS VPN"], "frequency": "annual", "annual_min": 60}, {"name": "Norton", "aliases": ["NORTON", "NORTONLIFELOCK"], "frequency": "annual", "annual_min": 30}, {"name": "Squarespace", "aliases": ["SQUARESPACE", "SQSP"], "frequency": "monthly", "annual_min": 100}, {"name": "Wix", "aliases": ["WIX", "WIX.COM"], "frequency": "monthly", "annual_min": 100}, {"name": "LinkedIn Premium", "aliases": ["LINKEDIN"], "frequency": "monthly", "annual_min": 200}, {"name": "New York Times", "aliases": ["NYTIMES", "NEW YORK TIMES", "NYT"], "frequency": "monthly", "annual_min": 60}, {"name": "Wall Street Journal", "aliases": ["WSJ", "WALL STREET JOURNAL", "DJ WSJ"], "frequency": "monthly", "annual_min": 90}, {"name": "Washington Post", "aliases": ["WASHINGTON POST", "WASHPOST"], "frequency": "monthly", "annual_min": 35}, {"name": "The Economist", "aliases": ["ECONOMIST", "THE ECONOMIST"], "frequency": "monthly", "annual_min": 90}, {"name": "Medium", "aliases": ["MEDIUM.COM", "MEDIUM CORPORATION", "MEDIUM MONTHLY", "MEDIUM ANNUAL"], "frequency": "monthly", "annual_min": 45}, {"name": "Patreon", "aliases": ["PATREON"], "frequency": "monthly"}, {"name": "Duolingo", "aliases": ["DUOLINGO"], "frequency": "annual", "annual_min": 45}, {"name": "Headspace", "aliases": ["HEADSPACE"], "frequency": "annual", "annual_min": 50}, {"name": "Calm", "aliases": ["CALM.COM", "CALM APP"], "frequency": "annual", "annual_min": 40}, {"name": "Strava", "aliases": ["STRAVA"], "frequency": "annual", "annual_min": 50}, {"name": "Peloton", "aliases": ["PELOTON", "ONEPELOTON"], "frequency": "monthly"}, {"name": "Planet Fitness", "aliases": ["PLANET FITNESS", "PLANET FIT", "PLANETFITNESS"], "frequency": "monthly"}, {"name": "Instacart+", "aliases": ["INSTACART MEMBERSHIP", "INSTACART+", "INSTACART SUBSCRIPTION"], "frequency": "annual", "annual_min": 79}, {"name": "DoorDash DashPass", "aliases": ["DASHPASS", "DOORDASH DASHPASS"], "frequency": "monthly", "annual_min": 90}, {"name": "Uber One", "aliases": ["UBER ONE"], "frequency": "monthly", "annual_min": 90}, {"name": "Walmart+", "aliases": ["WALMART+", "WALMART PLUS", "WMT PLUS"], "frequency": "monthly", "annual_min": 90}, {"name": "Costco Membership", "aliases": ["COSTCO MEMBERSHIP", "COSTCO ANNUAL RENEWAL"], "frequency": "annual", "annual_min": 60}, {"name": "HelloFresh", "aliases": ["HELLOFRESH", "HELLO FRESH"], "frequency": "monthly"}];
-// The detection rules of detector.py, for the published site. Change both files together.
-// build_site.py puts the service catalog above this code as SERVICES.
+// Finds subscriptions in the charges that csv.js read, on the visitor's device.
+//   findSubscriptions(charges, last, scale)
+// build_site.py puts the service catalog above this code as SERVICES. Its prices are in dollars;
+// scale says how many units of the file's currency are worth about one.
 (() => {
-const MAX_ROWS = 25000, MAX_COLUMNS = 100, MAX_TEXT = 200, MAX_AMOUNT = 1e7, MAX_FIELD = 131072;
 const TOLERANCE = 0.15, MIN_CHARGES = 3, DAY = 86400000;
-const WINDOWS = { monthly: [25, 35], annual: [350, 380] };
+const WINDOWS = { monthly: [25, 35], quarterly: [80, 100], annual: [350, 380] };
+const MONTHS_BETWEEN = { monthly: 1, quarterly: 3, annual: 12 };
 const BUNDLE_NAME = "Apple / Google (multiple subscriptions)";
-
-// ---------------------------------------------------------------- CSV parsing
-
-const COLUMNS = {
-  date: ["transaction date", "trans date", "date", "purchase date", "post date", "posted date", "posting date"],
-  description: ["description", "merchant", "merchant name", "payee", "name", "transaction description",
-    "original description", "appears on your statement as", "details"],
-  amount: ["amount", "transaction amount", "amount usd", "charge amount"],
-  debit: ["debit", "debit amount", "charges", "withdrawals"],
-  credit: ["credit", "credit amount", "credits", "deposits"],
-  category: ["category", "merchant category"],
-  type: ["type", "transaction type"],
-};
-const PURCHASE_TYPE = /\b(?:sale|purchase|debit)\b/i;
-const CREDIT_TYPE = /\b(?:payment|credit|refund|return|reversal)\b/i;
-const NOT_A_PURCHASE = new RegExp(
-  "\\bpayment\\b.*\\bthank you\\b|\\bthank you\\b.*\\bpayment\\b|\\bauto-?pmt\\b" +
-  "|^\\s*(?:autopay|online|mobile|automatic) payment\\b|\\binterest charged?\\b|\\blate fee\\b", "i");
-
-function mapColumns(row) {
-  const names = row.map((cell) => cell.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
-  const found = {};
-  for (const [field, options] of Object.entries(COLUMNS)) {
-    const option = options.find((name) => names.includes(name));
-    if (option) found[field] = names.indexOf(option);
-  }
-  return found;
-}
-
-// Returns rows of cells, or null if a cell is too long to be real.
-function parseRows(text, delimiter) {
-  const rows = [];
-  const end = text.length;
-  let row = [], at = 0;
-  while (at < end) {
-    let cell = "";
-    if (text[at] === '"') {
-      at++;
-      for (;;) {
-        const quote = text.indexOf('"', at);
-        const stop = quote < 0 ? end : quote;
-        cell += text.slice(at, stop);
-        at = stop + 1;
-        if (cell.length > MAX_FIELD) return null;
-        if (quote < 0 || text[at] !== '"') break;
-        cell += '"';
-        at++;
-      }
-    }
-    const start = at;
-    while (at < end && text[at] !== delimiter && text[at] !== "\n" && text[at] !== "\r") at++;
-    cell += text.slice(start, at);
-    if (cell.length > MAX_FIELD) return null;
-    row.push(cell);
-    if (text[at] === delimiter) {
-      at++;
-      if (at < end) continue;
-      row.push("");
-    } else if (text[at] === "\r" && text[at + 1] === "\n") at += 2;
-    else at++;
-    rows.push(row);
-    row = [];
-  }
-  return rows;
-}
-
-function count(text, character) {
-  let total = 0;
-  for (let at = text.indexOf(character); at >= 0; at = text.indexOf(character, at + 1)) total++;
-  return total;
-}
-
-function readTable(buffer) {
-  let text;
-  try {
-    text = new TextDecoder("utf-8", { fatal: true }).decode(buffer);
-  } catch {
-    text = new TextDecoder("windows-1252").decode(buffer);
-  }
-  if (!text.trim()) throw new Error("The file is empty.");
-  if (text.includes("\0")) {
-    throw new Error("This doesn't look like a CSV file. Export your transactions as CSV and try again.");
-  }
-  if (Math.max(count(text, "\n"), count(text, "\r")) > MAX_ROWS) {
-    throw new Error("This file has more than 25,000 lines. Export a shorter date range.");
-  }
-  for (const delimiter of ",;\t") {
-    const rows = parseRows(text, delimiter);
-    if (!rows) continue;
-    for (let i = 0; i < Math.min(25, rows.length); i++) {
-      if (rows[i].length > MAX_COLUMNS) continue;
-      const cols = mapColumns(rows[i]);
-      if ("date" in cols && "description" in cols && ("amount" in cols || "debit" in cols)) {
-        return [cols, rows.slice(i + 1).filter((row) => row.some((cell) => cell.trim()))];
-      }
-    }
-  }
-  throw new Error("Couldn't find date, description and amount columns in this file.");
-}
-
-function toNumber(text) {
-  const negative = text.startsWith("(") || text.includes("-") || text.includes("\u2212");
-  const digits = text.replace(/[^\d.]/g, "");
-  if (!/^(\d+\.?\d*|\.\d+)$/.test(digits)) return null;
-  const value = Number(digits);
-  if (value > MAX_AMOUNT) return null;
-  return negative ? -value : value;
-}
-
-// Dates are day numbers since 1970, so gaps are plain subtraction.
-function dayNumber(year, month, day) {
-  if (year < 100) year += year < 70 ? 2000 : 1900;
-  const date = new Date(Date.UTC(year, month - 1, day));
-  const real = date.getUTCMonth() === month - 1 && date.getUTCDate() === day && year > 1677 && year < 2262;
-  return real ? date.getTime() / DAY : null;
-}
-const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
-const TIME = "(?:[T\\s,]+\\d{1,2}:\\d{2}.*)?$";
-const ISO = new RegExp("^(\\d{4})[-/.](\\d{1,2})[-/.](\\d{1,2})" + TIME);
-const COMPACT = /^(\d{4})(\d{2})(\d{2})$/;
-const NUMERIC = new RegExp("^(\\d{1,2})[-/.](\\d{1,2})[-/.](\\d{4}|\\d{2})" + TIME);
-const DAY_NAME = "^(?:[a-z]{3,9},?\\s+)??";
-const MONTH_FIRST = new RegExp(DAY_NAME + "([a-z]{3,9})\\.?[-\\s]+(\\d{1,2})(?:st|nd|rd|th)?[-,\\s]+(\\d{4}|\\d{2})" + TIME, "i");
-const DAY_FIRST = new RegExp(DAY_NAME + "(\\d{1,2})(?:st|nd|rd|th)?[-\\s]+([a-z]{3,9})\\.?[-,\\s]+(\\d{4}|\\d{2})" + TIME, "i");
-const FULL_MONTHS = ("january february march april may june july august september october november december").split(" ");
-const monthNumber = (name) => {
-  const lower = name.toLowerCase();
-  if (lower === "sept") return 9;
-  return (MONTHS.indexOf(lower) + 1) || (FULL_MONTHS.indexOf(lower) + 1);
-};
-
-function parseDate(text, dayFirst) {
-  let m = ISO.exec(text) || COMPACT.exec(text);
-  if (m) return dayNumber(+m[1], +m[2], +m[3]);
-  if ((m = NUMERIC.exec(text))) {
-    const [a, b, year] = [+m[1], +m[2], +m[3]];
-    const [month, day] = dayFirst ? [b, a] : [a, b];
-    return month > 12 ? dayNumber(year, day, month) : dayNumber(year, month, day);
-  }
-  if ((m = MONTH_FIRST.exec(text)) && monthNumber(m[1])) return dayNumber(+m[3], monthNumber(m[1]), +m[2]);
-  if ((m = DAY_FIRST.exec(text)) && monthNumber(m[2])) return dayNumber(+m[3], monthNumber(m[2]), +m[1]);
-  return null;
-}
 
 const iso = (day) => new Date(day * DAY).toISOString().slice(0, 10);
 
@@ -159,54 +18,19 @@ function addMonths(day, months) {
   return Date.UTC(year, month, Math.min(date.getUTCDate(), last)) / DAY;
 }
 
-function parseCsv(buffer) {
-  const [cols, body] = readTable(buffer);
-  const cell = (row, field) => (row[cols[field]] ?? "").trim().slice(0, MAX_TEXT);
-  let rows = body.map((row) => ({
-    dateText: cell(row, "date"), description: cell(row, "description"),
-    category: cell(row, "category"), type: cell(row, "type"),
-    amount: toNumber(cell(row, "amount")), debit: toNumber(cell(row, "debit")), credit: toNumber(cell(row, "credit")),
-  }));
-  if (!("amount" in cols)) {
-    const flip = rows.filter((r) => r.debit < 0).length > rows.filter((r) => r.debit > 0).length;
-    for (const r of rows) {
-      const debit = flip && r.debit !== null ? -r.debit : r.debit;
-      r.amount = debit || (r.credit === null ? null : -Math.abs(r.credit)); // 0.00 can fill the unused column
-    }
-  }
-  // Read the whole file as day-first if any date can only be day-first.
-  const dayFirst = rows.some((r) => {
-    const m = /^(\d{1,2})[/.-]\d{1,2}[/.-]\d{2,4}/.exec(r.dateText);
-    return m && +m[1] > 12;
-  });
-  for (const r of rows) r.date = parseDate(r.dateText, dayFirst);
-
-  const stats = { rows: rows.length };
-  rows = rows.filter((r) => r.date !== null && r.amount !== null && r.description);
-  stats.skipped_rows = stats.rows - rows.length;
-  if (!rows.length) throw new Error("The file has the right columns, but no readable transactions.");
-  let [first, last] = [Infinity, -Infinity];
-  for (const r of rows) [first, last] = [Math.min(first, r.date), Math.max(last, r.date)];
-  stats.first_date = iso(first);
-  stats.last_date = iso(last);
-
-  if ("amount" in cols) {
-    let purchases = rows.filter((r) => PURCHASE_TYPE.test(r.type));
-    if (!purchases.length) purchases = rows.filter((r) => !NOT_A_PURCHASE.test(r.description));
-    const negatives = purchases.filter((r) => r.amount < 0).length;
-    if (negatives > purchases.filter((r) => r.amount > 0).length) for (const r of rows) r.amount = -r.amount;
-  }
-  const charges = rows.filter((r) => r.amount > 0 && !CREDIT_TYPE.test(r.type) && !NOT_A_PURCHASE.test(r.description));
-  return [charges.sort((a, b) => a.date - b.date), stats, last];
-}
-
 // ---------------------------------------------------------- Merchant matching
 
 const BUNDLE = /\b(?<apple>(APPLE|ITUNES)\s*\.?\s*COM\s*\/?\s*BILL)\b|\bGOOGLE\s*\*?\s*(GOOGLE\s*)?PLAY\b/;
 const PROCESSOR = /^(PAYPAL|PP|SQ|SP|PY|FS|CKO|IN|PADDLE(\.NET)?|STRIPE)\s*\*\s*/;
 const PHONE = /\+?\b(1[-. ])?\(?\d{3}\)?[-. ]\d{3}[-. ]?\d{4}\b|\b\d{3}-[A-Z]{7}\b/g;
+// What banks add around the shop's name: "CARD PAYMENT TO", "XXXX1234" and the date of the charge.
+const PREFIX = /^(?:(?:recurring|card|pos|debit|credit|visa|mastercard|contactless|online|international)\s+)*(?:(?:purchase|payment|transaction)(?:\s+(?:to|at|from))?|direct debit(?:\s+to)?)[\s:-]+(?=\S)/i;
+const CARD = /\b(?:card|visa|mastercard|debit|karte)\s*(?:ending|no|nr)?\.?\s*(?:in\s*)?[x*•.#]*\s*\d{4}\b|(?:\bx|[*•])[x*•]+\s*\d{2,}/gi;
+const MONTH = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)";
+const DATE = new RegExp("\\b\\d{1,2}[/.-]\\d{1,2}(?:[/.-](?:\\d{4}|\\d{2}))?\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b" +
+  `|\\b\\d{1,2}[ -]?${MONTH}(?:[ -]?(?:\\d{4}|\\d{2}))?\\b|\\b${MONTH}[ -]?\\d{1,2}(?:,? \\d{4})?\\s*$`, "gi");
 const NOISE = new Set(("INC LLC LTD CORP COM NET WWW HTTP HTTPS ONLINE BILL BILLING " +
-  "RECURRING AUTOPAY SUBSCRIPTION").split(" "));
+  "RECURRING AUTOPAY SUBSCRIPTION GMBH PLC REF TXN בעמ").split(" "));
 const LOCATIONS = new Set(("US USA AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT " +
   "NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC").split(" "));
 const EXCLUDED_CATEGORY = new RegExp("\\b(grocer(y|ies)|supermarkets?|gas(?!\\s*(&|and)\\s*electric)|gasoline|fuel" +
@@ -217,13 +41,23 @@ const EXCLUDED_MERCHANT = new RegExp(
   "|SHELL|CHEVRON|EXXON(MOBIL)?|MOBIL|BP|ARCO|TEXACO|SUNOCO|SPEEDWAY|VALERO|CITGO|WAWA" +
   "|7-ELEVEN|GAS STATION|FUEL|RESTAURANT|CAFE|COFFEE|PIZZA|PIZZERIA|GRILL|DELI|BAKERY|DINER" +
   "|SUSHI|TAQUERIA|MCDONALD'?S?|STARBUCKS|CHIPOTLE|SUBWAY|DUNKIN|PANERA|CHICK-FIL-A|TACO BELL" +
-  "|WENDY'?S|BURGER KING|DOORDASH|GRUBHUB|UBER\\s*\\*?\\s*EATS)\\b");
+  "|WENDY'?S|BURGER KING|DOORDASH|GRUBHUB|UBER\\s*\\*?\\s*EATS" +
+  "|TESCO|SAINSBURY'?S|ASDA|MORRISONS|LIDL|REWE|EDEKA|CARREFOUR|AUCHAN|MERCADONA|ALBERT HEIJN|DELIVEROO|WOLT)\\b");
+// \b only knows Latin letters, so Hebrew words are matched from their first letter instead.
+const EXCLUDED_HEBREW = /(?<!\p{L})(?:שופרסל|רמי לוי|ויקטורי|יוחננוף|יינות ביתן|טיב טעם|סופר|מכולת|מאפי|מסעד|קפה|פיצה|דלק|סונול|דור אלון|פז(?!\p{L})|מקדונלד|וולט|תן ביס|מזון)/u;
 
 const words = (text) => text.split(/\s+/).filter(Boolean);
-const tokens = (text) => words(text.toUpperCase().replace(/[^A-Z0-9+&']+/g, " "));
+// Hebrew puts quote marks inside words, as in בע"מ, so they are removed and not split on.
+const tokens = (text) => words(text.toUpperCase().replace(/(?<=[א-ת])["'׳״](?=[א-ת])/g, "").replace(/[^\p{L}\p{M}\p{N}+&']+/gu, " "));
+
+// The shop's name as the bank wrote it, without card numbers and dates.
+function tidy(description) {
+  const text = words(description.replace(PREFIX, "").replace(CARD, " ").replace(DATE, " ")).join(" ").replace(/^[\s,;:*-]+|[\s,;:*-]+$/g, "");
+  return /\p{L}/u.test(text) ? text : words(description).join(" ");
+}
 
 function normalizeMerchant(description) {
-  let text = description.toUpperCase().trim().replace(PROCESSOR, "").replace(PHONE, " ");
+  let text = tidy(description).toUpperCase().replace(PROCESSOR, "").replace(PHONE, " ");
   const star = text.indexOf("*");
   // The part after * is often a reference, such as *2K4LM81Q0.
   if (star >= 0 && text.slice(0, star).trim() && /\d/.test(text.slice(star + 1))) text = text.slice(0, star);
@@ -315,24 +149,22 @@ function splitPlans(group) {
   return plans.length < 2 || !overlapping ? [group] : plans;
 }
 
-function makeRow(name, amount, frequency, last, charges, known, fileEnd, notes) {
-  const annual = frequency === "annual";
-  const next = addMonths(last, annual ? 12 : 1);
+function makeRow(name, amount, frequency, charges, fileEnd) {
+  const months = MONTHS_BETWEEN[frequency];
+  const last = charges.at(-1).date;
+  const next = addMonths(last, months);
   const lapsed = next + 10 < fileEnd;
-  if (lapsed) notes.push("No recent charge, so it may be cancelled. Not counted in the totals.");
-  const monthly = annual ? amount / 12 : amount;
   return {
-    name, monthly_cost: round(monthly), annual_cost: round(monthly * 12), frequency,
-    last_charge: iso(last), next_charge: lapsed ? null : iso(next), charge_count: charges,
-    known, active: !lapsed, note: notes.join(" ") || null,
+    name, amount: round(amount), monthly_cost: round(amount / months), annual_cost: round(amount / months * 12), frequency,
+    last_charge: iso(last), next_charge: lapsed ? null : iso(next), active: !lapsed,
+    total_paid: round(total(charges.map((charge) => charge.amount))), charges,
+    latest_amount: null, billers: null,
   };
 }
 
-const dollars = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-function detectGroup(group, service, fileEnd) {
+function detectGroup(group, service, fileEnd, scale) {
   let latest = group.at(-1);
-  const name = service ? service.name : words(latest.description).join(" ");
+  const name = service ? service.name : tidy(latest.description);
   let amount = typicalAmount(group.map((charge) => charge.amount));
   let frequency = null;
   // A game bought between two Xbox renewals must not hide the subscription.
@@ -342,7 +174,7 @@ function detectGroup(group, service, fileEnd) {
     // One yearly charge is enough for a known service; there may be a second a year apart.
     const aYearApart = group.length === 1 || (group.length === 2 && group[1].date - group[0].date >= 300);
     const yearly = service && ("annual_min" in service
-      ? latest.amount >= service.annual_min : service.frequency === "annual");
+      ? latest.amount >= service.annual_min * scale : service.frequency === "annual");
     if (!aYearApart || !yearly) return null;
     amount = median(group.map((charge) => charge.amount));
     frequency = "annual";
@@ -350,11 +182,9 @@ function detectGroup(group, service, fileEnd) {
     group = withoutExtras(group, amount);
     latest = group.at(-1);
   }
-  const notes = [];
-  if (Math.abs(latest.amount - amount) > Math.max(0.02 * amount, 0.01)) {
-    notes.push(`Latest charge was $${dollars.format(latest.amount)}. Costs use the median.`);
-  }
-  return makeRow(name, amount, frequency, latest.date, group.length, Boolean(service), fileEnd, notes);
+  const row = makeRow(name, amount, frequency, group, fileEnd);
+  if (Math.abs(latest.amount - amount) > Math.max(0.02 * amount, 0.01)) row.latest_amount = latest.amount;
+  return row;
 }
 
 // Apple and Google bill many products under one description, so report one combined row.
@@ -368,10 +198,8 @@ function detectBundle(group, fileEnd) {
   const billers = [];
   if (apple.includes(true)) billers.push("Apple");
   if (apple.includes(false)) billers.push("Google");
-  const row = makeRow(BUNDLE_NAME, monthly, "monthly", last, group.length, true, fileEnd, [
-    `${billers.join(" and ")} combine${billers.length === 1 ? "s" : ""} apps, storage and media ` +
-    "under one description. Cost is a typical month's total and may include one-time " +
-    "purchases. Check your account for the individual subscriptions."]);
+  const row = makeRow(BUNDLE_NAME, monthly, "monthly", group, fileEnd);
+  row.billers = billers;
   row.frequency = "varies";
   if (row.active) {
     // Several billing days are mixed here: the next one is the earliest still to come.
@@ -384,7 +212,7 @@ function detectBundle(group, fileEnd) {
   return row;
 }
 
-function detectSubscriptions(charges, fileEnd) {
+function findSubscriptions(charges, fileEnd, scale = 1) {
   const groups = new Map();
   for (const charge of charges) {
     let kind = "other", service, key;
@@ -408,28 +236,25 @@ function detectSubscriptions(charges, fileEnd) {
       for (const { category } of group) counts.set(category, (counts.get(category) || 0) + 1);
       const category = [...counts].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
       if (EXCLUDED_CATEGORY.test(category)
-          || group.some((charge) => EXCLUDED_MERCHANT.test(charge.description.toUpperCase()))) continue;
+          || group.some(({ category, description }) => EXCLUDED_MERCHANT.test(description.toUpperCase())
+            || EXCLUDED_HEBREW.test(`${category} ${description}`))) continue;
     }
     for (const plan of splitPlans(group)) {
-      const row = detectGroup(plan, service, fileEnd);
+      const row = detectGroup(plan, service, fileEnd, scale);
       if (row) results.push(row);
     }
   }
-  return results.sort((a, b) => b.monthly_cost - a.monthly_cost || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-}
-
-function analyzeBytes(buffer) {
-  const [charges, stats, fileEnd] = parseCsv(buffer);
-  const subscriptions = detectSubscriptions(charges, fileEnd);
-  const active = subscriptions.filter((sub) => sub.active);
+  const active = results.filter((sub) => sub.active);
+  const used = new Set(results.flatMap((sub) => sub.charges));
   return {
-    subscriptions,
+    subscriptions: results,
     total_monthly: round(total(active.map((sub) => sub.monthly_cost))),
     total_annual: round(total(active.map((sub) => sub.annual_cost))),
-    ...stats,
+    // Every charge is either part of a subscription or listed here, newest first.
+    others: charges.filter((charge) => !used.has(charge)).reverse()
+      .map((charge) => ({ ...charge, name: tidy(charge.description), day: iso(charge.date) })),
   };
 }
 
-globalThis.analyzeBytes = analyzeBytes;
-globalThis.analyzeFile = async (file) => analyzeBytes(await file.arrayBuffer());
+globalThis.findSubscriptions = findSubscriptions;
 })();

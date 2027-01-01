@@ -5,8 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Subscription Tracker: find recurring charges in your card statement</title>
-  <meta name="description" content="Upload a Chase, Amex or Citi CSV to see every subscription you pay for, what it costs per month and year, and when it charges next. Your file never leaves your device.">
+  <title>Gold Bill: find the subscriptions in your bank statement</title>
+  <meta name="description" content="Choose the CSV from any bank or card to see every subscription you pay for, what it costs per month and year, and when it charges next. Your file never leaves your device.">
   <meta name="theme-color" content="#0b0603">
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -18,64 +18,132 @@
 <body>
   <header class="hero">
     <img id="photo" class="photo" src="/hero.webp" srcset="/hero-small.webp 1400w, /hero.webp 2400w" sizes="max(100vw, 167vh)" alt="A laptop beside a cup of coffee, showing a list of subscriptions and their cost.">
-    <p class="brand"><img src="/logo-card.svg" width="64" height="64" alt="">FeePug</p>
+    <a class="brand" href="/"><img src="/logo-card.svg" width="64" height="64" alt="">Gold Bill</a>
     <div class="grid">
       <h1><a id="name" href="/about" aria-label="Subscription Tracker: about this site">Subscription Tracker</a></h1>
       <div class="upload">
-        <p>See every subscription hiding in your Chase, Amex or Citi statement.</p>
+        <p>See every subscription hiding in your bank or card statement.</p>
         <label id="drop" class="drop">
           <input id="file" type="file" accept=".csv,text/csv">
           <span id="drop-title">Choose or drop a CSV</span>
         </label>
+        <p class="private">Your file stays in this browser. It is never uploaded.</p>
         <p id="status" class="status" role="status"></p>
       </div>
     </div>
   </header>
 
-  <main id="results" hidden>
-    <p id="summary" role="status"></p>
-    <dl class="totals">
-      <div><dt>Per month</dt><dd id="total-monthly" class="key"></dd></div>
-      <div><dt>Per year</dt><dd id="total-annual"></dd></div>
-    </dl>
+  <main>
+    <form id="picker" hidden novalidate aria-labelledby="picker-title">
+      <h2 id="picker-title">Which column is which?</h2>
+      <p id="map-intro"></p>
+      <div class="fields">
+        <label>Date <select id="map-date"></select></label>
+        <label>Shop or description <select id="map-description"></select></label>
+        <label>Amount <select id="map-amount"></select></label>
+        <label>Dates are written
+          <select id="map-order">
+            <option value="day">Day first, 31/01/2027</option>
+            <option value="month">Month first, 01/31/2027</option>
+          </select>
+        </label>
+      </div>
+      <p id="map-preview" aria-live="polite"></p>
+      <p id="map-error" class="error" role="alert"></p>
+      <div class="actions">
+        <button class="drop">Show my subscriptions</button>
+        <button type="button" class="link start-over">Start over</button>
+      </div>
+    </form>
 
-    <div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="All subscriptions">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Service</th>
-            <th scope="col" class="num">Monthly</th>
-            <th scope="col" class="num">Annual</th>
-            <th scope="col">Frequency</th>
-            <th scope="col">Last charge</th>
-            <th scope="col">Next charge</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
+    <section id="results" hidden aria-label="Results">
+      <p id="summary" role="status"></p>
+      <div class="tools">
+        <label>Your file is in
+          <select id="file-currency">
+            <option value="USD">USD US dollar</option>
+            <option value="EUR">EUR Euro</option>
+            <option value="GBP">GBP British pound</option>
+            <option value="ILS">ILS Israeli shekel</option>
+            <option value="CAD">CAD Canadian dollar</option>
+            <option value="AUD">AUD Australian dollar</option>
+            <option value="CHF">CHF Swiss franc</option>
+            <option value="JPY">JPY Japanese yen</option>
+            <option value="INR">INR Indian rupee</option>
+            <option value="BRL">BRL Brazilian real</option>
+          </select>
+        </label>
+        <label>Show prices in
+          <select id="currency" aria-describedby="currency-note">
+            <option value="USD">USD US dollar</option>
+            <option value="EUR">EUR Euro</option>
+            <option value="GBP">GBP British pound</option>
+            <option value="ILS">ILS Israeli shekel</option>
+            <option value="CAD">CAD Canadian dollar</option>
+            <option value="AUD">AUD Australian dollar</option>
+            <option value="CHF">CHF Swiss franc</option>
+            <option value="JPY">JPY Japanese yen</option>
+            <option value="INR">INR Indian rupee</option>
+            <option value="BRL">BRL Brazilian real</option>
+          </select>
+        </label>
+        <label id="sort-field">Sort by
+          <select id="sort">
+            <option value="name">Service</option>
+            <option value="monthly_cost">Per month</option>
+            <option value="amount">Charge</option>
+            <option value="count">Times charged</option>
+            <option value="total_paid">Total paid</option>
+            <option value="last_charge">Last charge</option>
+            <option value="next_charge">Next charge</option>
+          </select>
+        </label>
+        <button type="button" class="link" id="fix-columns">Wrong columns?</button>
+        <button type="button" class="link start-over">Start over</button>
+        <p id="currency-note" aria-live="polite"></p>
+      </div>
 
-    <p id="empty" hidden>
-      No subscriptions found. Try a CSV that covers at least three months.
-    </p>
-    <p id="skipped" hidden></p>
-    <div id="save" hidden>
-      <button id="save-button" class="drop">Save to my account</button>
-      <p id="save-message" role="status"></p>
-    </div>
+      <dl id="totals" class="totals">
+        <div><dt>Per month</dt><dd id="total-monthly" class="key"></dd></div>
+        <div><dt>Per year</dt><dd id="total-annual"></dd></div>
+      </dl>
+
+      <div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Subscriptions">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-sort="name">Service</button></th>
+              <th scope="col" class="num"><button type="button" data-sort="monthly_cost">Per month</button></th>
+              <th scope="col" class="num"><button type="button" data-sort="amount">Charge</button></th>
+              <th scope="col" class="num"><button type="button" data-sort="count">Times charged</button></th>
+              <th scope="col" class="num"><button type="button" data-sort="total_paid">Total paid</button></th>
+              <th scope="col"><button type="button" data-sort="last_charge">Last charge</button></th>
+              <th scope="col"><button type="button" data-sort="next_charge">Next charge</button></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <details id="others">
+        <summary id="others-title"></summary>
+        <p>These didn't repeat like a subscription, or are everyday shopping such as groceries and restaurants.</p>
+        <ul id="other-rows"></ul>
+        <button type="button" class="link" id="more">Show more</button>
+      </details>
+      <p id="skipped" hidden></p>
+    </section>
   </main>
 
   <footer>
-    <p>© <span id="year">2026</span> Subscription Tracker</p>
-    <nav>
-      <a href="/dashboard">My subscriptions</a>
-      <a href="/about">About and privacy</a>
-    </nav>
+    <p>© <span id="year">2027</span> Gold Bill</p>
+    <a href="/about">About and privacy</a>
   </footer>
   <script src="/site.js"></script>
+  <script src="/csv.js"></script>
   <script src="/detector.js"></script>
+  <script src="/rates.js"></script>
   <script src="/app.js"></script>
-  <script src="/save.js"></script>
   <script src="/hero.js"></script>
 </body>
 </html>
