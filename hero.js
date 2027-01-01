@@ -1,9 +1,18 @@
 // Draws the desk photo with WebGL: steam over the coffee, a lamp that follows the pointer and
 // a slow push-in while scrolling. The plain photo stays underneath, so without WebGL
 // the page looks the same, only still.
-(() => {
+(async () => {
   const photo = document.getElementById("photo");
   const hero = photo.parentElement;
+  const wait = (time) => new Promise((done) => setTimeout(done, time));
+
+  // Setting this up keeps a slow phone busy, so the page gets a few seconds to itself first.
+  if (document.readyState !== "complete") await new Promise((done) => addEventListener("load", done, { once: true }));
+  await wait(3000);
+  if (window.requestIdleCallback) await new Promise((done) => requestIdleCallback(done, { timeout: 2000 }));
+  if (!photo.naturalWidth) return;
+
+  const phone = matchMedia("(pointer: coarse)").matches;
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
   if (!gl) return;
@@ -61,6 +70,9 @@
   gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
   gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));
   gl.linkProgram(program);
+  // Asking for the result too early would freeze the page until the graphics chip is ready.
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
+  while (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) await wait(50);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -82,7 +94,7 @@
   // The same crop as "object-fit: cover", so the canvas lines up with the photo under it.
   function resize() {
     const { width, height } = hero.getBoundingClientRect();
-    const density = Math.min(devicePixelRatio, 1.5);
+    const density = Math.min(devicePixelRatio, phone ? 1 : 1.5);
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -108,7 +120,7 @@
   function loop(now) {
     frame = 0;
     if (!visible || document.hidden) return;
-    if (now - last > 30) { // about 30 frames a second is enough for steam
+    if (now - last > (phone ? 45 : 30)) { // 20 to 30 frames a second is enough for steam
       last = now;
       draw(now);
     }
@@ -118,10 +130,14 @@
   }
   function start() { frame ||= requestAnimationFrame(loop); }
 
-  function begin() {
+  async function begin() {
     try {
+      // A phone draws fewer pixels, so the small photo is enough. decode() unpacks it in the background.
+      const picture = phone ? new Image() : photo;
+      if (phone) picture.src = photo.srcset.split(" ")[0];
+      await picture.decode();
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, photo);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, picture);
     } catch {
       return; // the photo is still there
     }
@@ -149,6 +165,5 @@
     hero.addEventListener("pointerleave", () => { target = { ...target, lamp: 0 }; start(); });
     canvas.addEventListener("webglcontextlost", () => canvas.remove());
   }
-  if (photo.complete && photo.naturalWidth) begin();
-  else photo.addEventListener("load", begin, { once: true });
+  begin();
 })();

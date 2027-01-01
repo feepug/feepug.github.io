@@ -21,28 +21,6 @@ $("name").replaceChildren(...$("name").textContent.split(" ").flatMap((word) =>
     return span;
   })));
 
-// Take the page color from the photo's top corners, where the backdrop shows. It is
-// darkened if needed, so the text stays readable on any photo.
-function matchPhoto() {
-  const photo = $("photo");
-  if (!photo.naturalWidth) return;
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 20;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  context.drawImage(photo, 0, 0, 20, 20);
-  const pixels = [...context.getImageData(0, 0, 3, 8).data, ...context.getImageData(17, 0, 3, 8).data];
-  const [red, green, blue] = [0, 1, 2].map((channel) => {
-    const values = pixels.filter((_, i) => i % 4 === channel);
-    return Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
-  });
-  const brightness = red * 0.299 + green * 0.587 + blue * 0.114;
-  const scale = Math.min(1, 9 / brightness);
-  const color = [red, green, blue].map((value) => Math.round(value * scale)).join(" ");
-  document.documentElement.style.setProperty("--photo", `rgb(${color})`);
-}
-if ($("photo").complete) matchPhoto();
-else $("photo").addEventListener("load", matchPhoto);
-
 function setStatus(text, isError = false) {
   $("status").textContent = text;
   $("status").classList.toggle("error", isError);
